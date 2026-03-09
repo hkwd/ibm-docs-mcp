@@ -1,0 +1,77 @@
+{
+  "errors": {
+    "product_not_found": "製品 '{product_id}' が設定ファイルに見つかりません",
+    "product_not_enabled": "製品 '{product_id}' は有効化されていません",
+    "product_id_required": "product_idパラメータが必要です",
+    "keyword_required": "keywordパラメータが必要です",
+    "topic_path_required": "topic_pathパラメータが必要です",
+    "invalid_topic_path": "無効なtopic_path: {topic_path}。小文字の英字、数字、ハイフンのみ使用できます。",
+    "check_products": "list_ibm_productsで利用可能な製品を確認してください。",
+    "topic_fetch_failed": "トピックの取得に失敗しました: {error}",
+    "search_failed": "検索に失敗しました: {error}",
+    "unknown_tool": "不明なツール '{tool_name}'",
+    "no_products_configured": "設定ファイルに製品が登録されていません。",
+    "topic_not_found": "トピックが見つかりません",
+    "topic_details_unavailable": "トピック \"{topic_path}\" の詳細を取得できませんでした。\n\nブラウザで直接アクセスしてください: {url}",
+    "error_title": "エラー",
+    "topic_fetch_error": "トピックの取得に失敗しました: {error}\n\nブラウザで直接アクセスしてください: {url}",
+    "search_api_failed": "検索APIへのアクセスに失敗しました。ブラウザで直接検索してください: {error}",
+    "search_parse_failed": "検索結果のパースに失敗しました: {error}"
+  },
+  "messages": {
+    "no_title": "タイトルなし",
+    "no_results": "製品 '{product_name}' でキーワード '{keyword}' に一致するドキュメントが見つかりませんでした",
+    "search_prompt": "IBM Docs検索ページで \"{keyword}\" を検索してください。",
+    "browser_access_prompt": "ブラウザで直接アクセスしてください: {url}",
+    "content_fetch_failed": "コンテンツの取得に失敗しました。\n\n完全なコンテンツを表示するには、ブラウザで直接アクセスしてください: {url}"
+  },
+  "tools": {
+    "search_ibm_docs": {
+      "name": "search_ibm_docs",
+      "description": "IBM製品ドキュメント内をキーワードで検索します。製品IDを指定して特定の製品内を検索できます。",
+      "params": {
+        "product_id": "製品ID（例: 'spss-modeler', 'watson-studio'）。list_ibm_productsで確認可能。",
+        "keyword": "検索キーワード",
+        "max_results": "最大結果数（デフォルト: 5）"
+      }
+    },
+    "get_ibm_topic": {
+      "name": "get_ibm_topic",
+      "description": "特定のIBM製品ドキュメントのトピックページを取得します",
+      "params": {
+        "product_id": "製品ID（例: 'spss-modeler'）",
+        "topic_path": "トピックパス（例: 'automation-scripting-scripting-language'）"
+      }
+    },
+    "list_ibm_products": {
+      "name": "list_ibm_products",
+      "description": "利用可能なIBM製品の一覧を取得します。各製品のID、名前、バージョン、説明、有効/無効状態を表示します。",
+      "params": {}
+    }
+  },
+  "output": {
+    "product_list_title": "# IBM製品ドキュメント一覧\n\n",
+    "enabled_products": "## 有効な製品\n\n",
+    "disabled_products": "## 無効な製品\n\n",
+    "product_header": "### {name} (v{version})\n",
+    "product_id": "- **ID**: `{id}`\n",
+    "product_description": "- **説明**: {description}\n",
+    "product_status_enabled": "- **状態**: ✅ 有効\n\n",
+    "product_status_disabled": "- **状態**: ❌ 無効（設定ファイルで有効化が必要）\n\n",
+    "total_products": "**合計**: {count}個の製品が利用可能です。\n\n",
+    "usage_instruction": "製品を使用するには、`search_ibm_docs`または`get_ibm_topic`ツールで製品IDを指定してください。",
+    "topic_title": "# {title}\n\n",
+    "topic_product": "**製品**: {product}\n",
+    "topic_url": "**URL**: {url}\n\n",
+    "topic_content": "## コンテンツ\n\n{content}\n",
+    "search_results_title": "# 検索結果: '{keyword}'\n\n",
+    "search_product": "**製品**: {product}\n",
+    "search_count": "**結果数**: {count}件\n\n",
+    "result_number": "## {number}. {title}\n\n",
+    "result_url": "**URL**: {url}",
+    "result_product": "\n**製品**: {product}",
+    "result_breadcrumb": "\n**パス**: {breadcrumb}",
+    "result_snippet": "\n\n**スニペット**:\n{snippet}\n\n---\n\n",
+    "search_keyword": "検索: {keyword}"
+  }
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ibm-docs-mcp"
+version = "1.0.0"
+description = "MCP Server for IBM Documentation with configuration-based approach"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "IBM User", email = "user@ibm.com" }
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "playwright>=1.40.0",
+    "pyyaml>=6.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0"
+]
+
+[project.scripts]
+ibm-docs-server = "ibm_docs.server:main"
+
+[tool.setuptools]
+packages = ["ibm_docs"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+ibm_docs = ["py.typed"]

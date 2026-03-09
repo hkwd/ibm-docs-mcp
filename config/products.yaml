@@ -1,0 +1,109 @@
+# IBM製品ドキュメント設定ファイル
+# 新しい製品を追加する場合は、このファイルに製品情報を追加してください
+
+products:
+  # IBM SPSS Modeler
+  spss-modeler:
+    name: "IBM SPSS Modeler"
+    base_url: "https://www.ibm.com/docs/ja/spss-modeler/19.0.0"
+    scope: "SS3RA7_19.0.0"
+    language: "ja"
+    version: "19.0.0"
+    description: "統計分析とデータマイニングのためのビジュアルデータサイエンスツール"
+    selectors:
+      title: "h1.bx--type-productive-heading-05"
+      content: "article"
+      fallback_title: "h1"
+      fallback_content: "main"
+    enabled: true
+
+  # IBM Watson Studio (例)
+  watson-studio:
+    name: "IBM Watson Studio"
+    base_url: "https://www.ibm.com/docs/ja/watson-studio/4.8.0"
+    scope: "SSQNUZ_4.8.0"
+    language: "ja"
+    version: "4.8.0"
+    description: "AIとデータサイエンスのための統合開発環境"
+    selectors:
+      title: "h1"
+      content: "main"
+      fallback_title: "title"
+      fallback_content: "article"
+    enabled: false  # 初期状態では無効（テスト後に有効化）
+
+  # IBM Cloud Pak for Data (例)
+  cloud-pak-data:
+    name: "IBM Cloud Pak for Data"
+    base_url: "https://www.ibm.com/docs/ja/cloud-paks/cp-data/4.8.0"
+    scope: "SSQNUZ_4.8.0"
+    language: "ja"
+    version: "4.8.0"
+    description: "データとAIのための統合プラットフォーム"
+    selectors:
+      title: "h1"
+      content: "main"
+      fallback_title: "title"
+      fallback_content: "article"
+    enabled: false  # 初期状態では無効
+
+  # IBM CPLEX Optimization Studio (例)
+  cplex:
+    name: "IBM CPLEX Optimization Studio"
+    base_url: "https://www.ibm.com/docs/en/icos/22.1.1"
+    scope: "SSSA5P_22.1.1"
+    language: "en"  # 英語ドキュメント
+    version: "22.1.1"
+    description: "数理最適化のための統合開発環境"
+    selectors:
+      title: "h1"
+      content: "main"
+      fallback_title: "title"
+      fallback_content: "article"
+    enabled: true  # 初期状態では無効
+
+  # IBM Db2 (例)
+  db2:
+    name: "IBM Db2"
+    base_url: "https://www.ibm.com/docs/ja/db2/11.5"
+    scope: "SSEPGG_11.5.0"
+    language: "ja"
+    version: "11.5"
+    description: "エンタープライズ向けリレーショナルデータベース管理システム"
+    selectors:
+      title: "h1"
+      content: "main"
+      fallback_title: "title"
+      fallback_content: "article"
+    enabled: false  # 初期状態では無効
+
+  # IBM WebSphere Application Server (例)
+  websphere:
+    name: "IBM WebSphere Application Server"
+    base_url: "https://www.ibm.com/docs/ja/was/9.0.5"
+    scope: "SSEQTP_9.0.5"
+    language: "ja"
+    version: "9.0.5"
+    description: "Javaアプリケーションサーバー"
+    selectors:
+      title: "h1"
+      content: "main"
+      fallback_title: "title"
+      fallback_content: "article"
+    enabled: false  # 初期状態では無効
+
+# グローバル設定
+global:
+  search_api_url: "https://www.ibm.com/docs/api/v1/search"
+  search_base_url: "https://www.ibm.com/docs/ja/search"
+  default_max_results: 10
+  timeout: 30
+  use_browser: true  # Playwrightを使用するか
+  browser_headless: true
+  wait_for_content: 2  # コンテンツ読み込み待機時間（秒）
+  
+  # 多言語設定
+  default_language: "ja"  # デフォルト言語（環境変数 IBM_DOCS_LANG で上書き可能）
+  supported_languages: ["ja", "en"]  # サポートする言語
+
+# Made with Bob

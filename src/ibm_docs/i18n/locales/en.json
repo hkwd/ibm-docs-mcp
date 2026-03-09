@@ -1,0 +1,77 @@
+{
+  "errors": {
+    "product_not_found": "Product '{product_id}' not found in configuration",
+    "product_not_enabled": "Product '{product_id}' is not enabled",
+    "product_id_required": "product_id parameter is required",
+    "keyword_required": "keyword parameter is required",
+    "topic_path_required": "topic_path parameter is required",
+    "invalid_topic_path": "Invalid topic_path: {topic_path}. Only lowercase letters, numbers, and hyphens are allowed.",
+    "check_products": "Check available products with list_ibm_products.",
+    "topic_fetch_failed": "Failed to fetch topic: {error}",
+    "search_failed": "Search failed: {error}",
+    "unknown_tool": "Unknown tool '{tool_name}'",
+    "no_products_configured": "No products configured in the configuration file.",
+    "topic_not_found": "Topic not found",
+    "topic_details_unavailable": "Could not retrieve details for topic \"{topic_path}\".\n\nPlease access directly in your browser: {url}",
+    "error_title": "Error",
+    "topic_fetch_error": "Failed to fetch topic: {error}\n\nPlease access directly in your browser: {url}",
+    "search_api_failed": "Failed to access search API. Please search directly in your browser: {error}",
+    "search_parse_failed": "Failed to parse search results: {error}"
+  },
+  "messages": {
+    "no_title": "No Title",
+    "no_results": "No documents found matching keyword '{keyword}' in product '{product_name}'",
+    "search_prompt": "Please search for \"{keyword}\" on the IBM Docs search page.",
+    "browser_access_prompt": "Please access directly in your browser: {url}",
+    "content_fetch_failed": "Failed to fetch content.\n\nTo view the complete content, please access directly in your browser: {url}"
+  },
+  "tools": {
+    "search_ibm_docs": {
+      "name": "search_ibm_docs",
+      "description": "Search IBM product documentation by keyword. Specify product ID to search within a specific product.",
+      "params": {
+        "product_id": "Product ID (e.g., 'spss-modeler', 'watson-studio'). Check with list_ibm_products.",
+        "keyword": "Search keyword",
+        "max_results": "Maximum number of results (default: 5)"
+      }
+    },
+    "get_ibm_topic": {
+      "name": "get_ibm_topic",
+      "description": "Retrieve a specific topic page from IBM product documentation",
+      "params": {
+        "product_id": "Product ID (e.g., 'spss-modeler')",
+        "topic_path": "Topic path (e.g., 'automation-scripting-scripting-language')"
+      }
+    },
+    "list_ibm_products": {
+      "name": "list_ibm_products",
+      "description": "Get a list of available IBM products. Displays ID, name, version, description, and enabled/disabled status for each product.",
+      "params": {}
+    }
+  },
+  "output": {
+    "product_list_title": "# IBM Product Documentation List\n\n",
+    "enabled_products": "## Enabled Products\n\n",
+    "disabled_products": "## Disabled Products\n\n",
+    "product_header": "### {name} (v{version})\n",
+    "product_id": "- **ID**: `{id}`\n",
+    "product_description": "- **Description**: {description}\n",
+    "product_status_enabled": "- **Status**: ✅ Enabled\n\n",
+    "product_status_disabled": "- **Status**: ❌ Disabled (needs to be enabled in configuration file)\n\n",
+    "total_products": "**Total**: {count} product(s) available.\n\n",
+    "usage_instruction": "To use a product, specify the product ID with the `search_ibm_docs` or `get_ibm_topic` tool.",
+    "topic_title": "# {title}\n\n",
+    "topic_product": "**Product**: {product}\n",
+    "topic_url": "**URL**: {url}\n\n",
+    "topic_content": "## Content\n\n{content}\n",
+    "search_results_title": "# Search Results: '{keyword}'\n\n",
+    "search_product": "**Product**: {product}\n",
+    "search_count": "**Results**: {count} item(s)\n\n",
+    "result_number": "## {number}. {title}\n\n",
+    "result_url": "**URL**: {url}",
+    "result_product": "\n**Product**: {product}",
+    "result_breadcrumb": "\n**Path**: {breadcrumb}",
+    "result_snippet": "\n\n**Snippet**:\n{snippet}\n\n---\n\n",
+    "search_keyword": "Search: {keyword}"
+  }
+}
