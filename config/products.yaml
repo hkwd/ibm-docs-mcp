@@ -17,35 +17,20 @@ products:
       fallback_content: "main"
     enabled: true
 
-  # IBM Watson Studio (例)
-  watson-studio:
-    name: "IBM Watson Studio"
-    base_url: "https://www.ibm.com/docs/ja/watson-studio/4.8.0"
-    scope: "SSQNUZ_4.8.0"
-    language: "ja"
-    version: "4.8.0"
-    description: "AIとデータサイエンスのための統合開発環境"
-    selectors:
-      title: "h1"
-      content: "main"
-      fallback_title: "title"
-      fallback_content: "article"
-    enabled: false  # 初期状態では無効（テスト後に有効化）
-
   # IBM Cloud Pak for Data (例)
   cloud-pak-data:
     name: "IBM Cloud Pak for Data"
-    base_url: "https://www.ibm.com/docs/ja/cloud-paks/cp-data/4.8.0"
-    scope: "SSQNUZ_4.8.0"
+    base_url: "https://www.ibm.com/docs/ja/cloud-paks/cp-data/5.3.x"
+    scope: "SSQNUZ_5.3.x"
     language: "ja"
-    version: "4.8.0"
+    version: "5.3.x"
     description: "データとAIのための統合プラットフォーム"
     selectors:
       title: "h1"
       content: "main"
       fallback_title: "title"
       fallback_content: "article"
-    enabled: false  # 初期状態では無効
+    enabled: true  # 初期状態では無効
 
   # IBM CPLEX Optimization Studio (例)
   cplex:
@@ -62,29 +47,29 @@ products:
       fallback_content: "article"
     enabled: true  # 初期状態では無効
 
-  # IBM Db2 (例)
-  db2:
-    name: "IBM Db2"
-    base_url: "https://www.ibm.com/docs/ja/db2/11.5"
-    scope: "SSEPGG_11.5.0"
+  # IBM watsonx Orchestrate
+  watsonx-orchestrate:
+    name: "IBM watsonx Orchestrate"
+    base_url: "https://www.ibm.com/docs/ja/watsonx/watson-orchestrate/base"
+    scope: "SSAVQO"
     language: "ja"
-    version: "11.5"
-    description: "エンタープライズ向けリレーショナルデータベース管理システム"
+    version: "base"
+    description: "AIを活用したビジネスプロセス自動化プラットフォーム"
     selectors:
       title: "h1"
       content: "main"
       fallback_title: "title"
       fallback_content: "article"
-    enabled: false  # 初期状態では無効
+    enabled: true  # 初期状態では無効
 
-  # IBM WebSphere Application Server (例)
-  websphere:
-    name: "IBM WebSphere Application Server"
-    base_url: "https://www.ibm.com/docs/ja/was/9.0.5"
-    scope: "SSEQTP_9.0.5"
+  # IBM Planning Analytics
+  planning-analytics:
+    name: "IBM Planning Analytics"
+    base_url: "https://www.ibm.com/docs/ja/planning-analytics/3.1.0"
+    scope: "SSD29G_3.1.0"
     language: "ja"
-    version: "9.0.5"
-    description: "Javaアプリケーションサーバー"
+    version: "3.1.0"
+    description: "統合ビジネスプランニングとパフォーマンス管理ソリューション"
     selectors:
       title: "h1"
       content: "main"
