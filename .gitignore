@@ -7,5 +7,3 @@ __pycache__/
 *$py.class
 *.so
 .Python
-ibm-docs-mcp.lnk
-test_i18n.py

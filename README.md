@@ -9,6 +9,7 @@
 ## 前提条件
 
 - **Python 3.12以上**
+- **Git**
 - pip
 
 ## 主な特徴
@@ -78,11 +79,64 @@ list_ibm_products()
 
 ## インストール
 
-### 前提条件
-- Python 3.10以上
+### 方法 A: インストールスクリプトを使用（推奨）
+
+PowerShell スクリプト `install-ibm-docs-mcp.ps1` を使うと、以下の手順をすべて自動で実行できます。
+
+**実行するもの**:
+1. 前提条件チェック（Python 3.12+、Git の存在確認）
+2. GitHubリポジトリのクローン（既存の場合は `git pull`）
+3. Python 依存パッケージのインストール（`pip install -e .`）
+4. Playwright Chromium のインストール
+5. Bob の MCP 設定ファイル（`~/.bob/settings/mcp.json`）へのサーバー登録
+6. サーバー起動テスト（3秒間起動確認）
+
+**実行方法**:
+
+```powershell
+# スクリプトをダウンロードして実行
+irm https://raw.githubusercontent.com/hkwd/ibm-docs-mcp/main/install-ibm-docs-mcp.ps1 | iex
+```
+
+または、スクリプトファイルを直接実行：
+
+```powershell
+.\install-ibm-docs-mcp.ps1
+```
+
+**インストール先**:
+| 項目 | パス |
+|------|------|
+| サーバー本体 | `%USERPROFILE%\.mcp-servers\ibm-docs-mcp` |
+| MCP 設定ファイル | `%USERPROFILE%\.bob\settings\mcp.json` |
+| 製品設定ファイル | `%USERPROFILE%\.mcp-servers\ibm-docs-mcp\config\products.yaml` |
+
+**スクリプト内の設定変更**:
+
+スクリプト冒頭の Config セクションを編集することで、インストール先などをカスタマイズできます：
+
+```powershell
+$RepoUrl    = "https://github.com/hkwd/ibm-docs-mcp.git"
+$InstallDir = "$env:USERPROFILE\.mcp-servers\ibm-docs-mcp"  # インストール先
+$McpJson    = "$env:USERPROFILE\.bob\settings\mcp.json"      # MCP設定ファイル
+```
+
+> ワークスペース単位の MCP 設定を使う場合は `$McpJson = ".bob\mcp.json"` に変更してください（スクリプト内のコメントを参照）。
+
+**インストール完了後の次のステップ**:
+1. Bob を再起動
+2. MCP パネルに `ibm-docs` が表示されることを確認
+3. 製品を追加・管理する場合は `config/products.yaml` を編集
+
+---
+
+### 方法 B: 手動インストール
+
+#### 前提条件
+- Python 3.12以上
 - pip
 
-### 1. プロジェクトファイルのコピー
+#### 1. プロジェクトファイルのコピー
 
 ```bash
 # MCPサーバー用ディレクトリを作成
@@ -94,30 +148,22 @@ mkdir "C:\Users\<ユーザー名>\.mcp-servers"
 xcopy /E /I <ダウンロードしたフォルダ> "C:\Users\<ユーザー名>\.mcp-servers\ibm-docs-mcp"
 ```
 
-### 2. 依存パッケージのインストール
+#### 2. 依存パッケージのインストール
 
 ```bash
 # プロジェクトディレクトリに移動
 cd "C:\Users\<ユーザー名>\.mcp-servers\ibm-docs-mcp"
 
-# 依存パッケージをインストール
-pip install -r requirements.txt
+# 開発モードでインストール（推奨）
+pip install -e .
 
 # Playwrightブラウザをインストール
-playwright install chromium
+python -m playwright install chromium
 ```
 
-または開発モードでインストール（推奨）:
+#### 3. MCP設定への追加
 
-```bash
-pip install -e .
-playwright install chromium
-```
-
-### 3. MCP設定への追加
-
-#### Bobの場合
-`C:\Users\<ユーザー名>\.bob\settings\mcp_settings.json`に以下を追加：
+`C:\Users\<ユーザー名>\.bob\settings\mcp.json`に以下を追加：
 
 ```json
 {
@@ -133,7 +179,7 @@ playwright install chromium
 
 **注意**: `cwd`パスは実際のプロジェクトディレクトリに合わせて変更してください。
 
-### 4. 動作確認
+#### 4. 動作確認
 
 サーバーが正しく起動するか確認：
 
