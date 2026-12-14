@@ -3,7 +3,7 @@
 from .config_loader import ConfigLoader
 from .scraper import IBMDocsScraper
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = ["ConfigLoader", "IBMDocsScraper"]
 
 # Made with Bob
