@@ -7,3 +7,22 @@ __pycache__/
 *$py.class
 *.so
 .Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets / local settings
+.env
+
+# Logs and debug artifacts
+*.log
+debug_*.html
+debug_*.png
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
