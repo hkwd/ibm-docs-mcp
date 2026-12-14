@@ -10,6 +10,7 @@ $InstallDir = "$env:USERPROFILE\.mcp-servers\ibm-docs-mcp"
 $McpJson    = "$env:USERPROFILE\.bob\settings\mcp.json"
 # Workspace config alternative:
 # $McpJson  = ".bob\mcp.json"
+$ZipUrl     = "https://github.com/hkwd/ibm-docs-mcp/archive/refs/heads/main.zip"
 # ------------
 
 function Write-Step([string]$msg) {
@@ -46,24 +47,42 @@ if ($major -lt 3 -or ($major -eq 3 -and $minor -lt 12)) {
     Abort "Python 3.12+ required. Current: $pyVerNum"
 }
 
-try {
-    $gitVer = git --version 2>&1
-    Write-Host "  Git: $gitVer" -ForegroundColor Green
-} catch {
-    Abort "Git not found. Install from https://git-scm.com/downloads"
+$HasGit = [bool](Get-Command git -ErrorAction SilentlyContinue)
+if ($HasGit) {
+    Write-Host "  Git: $(git --version)" -ForegroundColor Green
+} else {
+    Write-Host "  Git: not found - the repository will be downloaded as a zip archive" -ForegroundColor Yellow
 }
 
-# -- 2. Clone repository --
-Write-Step "Cloning repository to: $InstallDir"
+# -- 2. Get the source (git clone/pull, or zip download when git is not available) --
+Write-Step "Getting the source into: $InstallDir"
 
-if (Test-Path $InstallDir) {
-    Write-Host "  Found existing folder. Running git pull..."
+if (Test-Path (Join-Path $InstallDir ".git")) {
+    if (-not $HasGit) { Abort "$InstallDir is a git clone but git is not installed. Install git, or delete the folder and re-run." }
+    Write-Host "  Found existing clone. Running git pull..."
     Push-Location $InstallDir
     git pull
     Pop-Location
-} else {
+} elseif ($HasGit -and -not (Test-Path $InstallDir)) {
     New-Item -ItemType Directory -Force -Path (Split-Path $InstallDir) | Out-Null
     git clone $RepoUrl $InstallDir
+} else {
+    # zip: download, extract, copy over; an existing config\products.yaml is kept
+    $tmp = Join-Path $env:TEMP ("ibm-docs-mcp-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        Write-Host "  Downloading $ZipUrl"
+        Invoke-WebRequest -Uri $ZipUrl -OutFile (Join-Path $tmp "src.zip") -UseBasicParsing
+        Expand-Archive -Path (Join-Path $tmp "src.zip") -DestinationPath $tmp -Force
+        $inner = (Get-ChildItem $tmp -Directory | Select-Object -First 1).FullName
+        $keep = Join-Path $InstallDir "config\products.yaml"
+        if (Test-Path $keep) { Remove-Item (Join-Path $inner "config\products.yaml") -Force }
+        New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
+        Get-ChildItem $inner -Force | Copy-Item -Destination $InstallDir -Recurse -Force
+    } finally {
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }
 Write-Host "  Done: $InstallDir" -ForegroundColor Green
 
@@ -71,11 +90,13 @@ Write-Host "  Done: $InstallDir" -ForegroundColor Green
 Write-Step "Installing Python dependencies..."
 Push-Location $InstallDir
 python -m pip install -e . --quiet
+if ($LASTEXITCODE -ne 0) { Pop-Location; Abort "pip install failed (exit $LASTEXITCODE)" }
 Write-Host "  pip install complete" -ForegroundColor Green
 
 # -- 4. Install Playwright Chromium --
 Write-Step "Installing Playwright Chromium..."
 python -m playwright install chromium
+if ($LASTEXITCODE -ne 0) { Pop-Location; Abort "playwright install chromium failed (exit $LASTEXITCODE)" }
 Write-Host "  Playwright Chromium installed" -ForegroundColor Green
 Pop-Location
 

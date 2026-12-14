@@ -12,7 +12,7 @@ authors = [
     { name = "IBM User", email = "user@ibm.com" }
 ]
 dependencies = [
-    "mcp>=2.0.0",
+    "mcp>=2.0.0,<3",
     "requests>=2.31.0",
     "beautifulsoup4>=4.12.0",
     "lxml>=4.9.0",
@@ -30,8 +30,13 @@ dev = [
 ibm-docs-server = "ibm_docs.server:main"
 
 [tool.setuptools]
-packages = ["ibm_docs"]
 package-dir = {"" = "src"}
 
+# ibm_docs.i18n (and future subpackages) must be included;
+# packages = ["ibm_docs"] alone dropped ibm_docs/i18n from non-editable installs.
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ibm_docs*"]
+
 [tool.setuptools.package-data]
-ibm_docs = ["py.typed"]
+ibm_docs = ["py.typed", "i18n/locales/*.json"]

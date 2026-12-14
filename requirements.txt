@@ -1,7 +1,7 @@
 # IBM Documentation MCP Server - Dependencies
 
 # MCP SDK
-mcp>=1.0.0
+mcp>=2.0.0,<3
 
 # HTTP requests
 requests>=2.31.0

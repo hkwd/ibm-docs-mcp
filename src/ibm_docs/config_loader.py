@@ -24,11 +24,19 @@ class ConfigLoader:
                         products.yamlファイルへのパス。Noneの場合はデフォルト位置を使用。
         """
         if config_path is None:
-            # Default: config/products.yaml in project root
-            # デフォルト: プロジェクトルートのconfig/products.yaml
-            current_dir = Path(__file__).parent
-            project_root = current_dir.parent.parent
-            self.config_path = project_root / "config" / "products.yaml"
+            # Search order / 探索順:
+            #   1. IBM_DOCS_CONFIG environment variable / 環境変数 IBM_DOCS_CONFIG
+            #   2. config/products.yaml in the current directory (MCP "cwd")
+            #      カレントディレクトリ（MCP 設定の cwd）の config/products.yaml
+            #   3. config/products.yaml in the project root (editable install / source checkout)
+            #      プロジェクトルートの config/products.yaml（editable install / ソース実行）
+            env_path = os.environ.get('IBM_DOCS_CONFIG')
+            candidates = [Path(env_path)] if env_path else []
+            candidates += [
+                Path.cwd() / "config" / "products.yaml",
+                Path(__file__).resolve().parent.parent.parent / "config" / "products.yaml",
+            ]
+            self.config_path = next((p for p in candidates if p.exists()), candidates[0])
         else:
             self.config_path = Path(config_path)
         self.config = self._load_config()
